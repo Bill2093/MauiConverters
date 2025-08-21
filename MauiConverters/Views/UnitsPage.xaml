@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiConverters.Views.UnitsPage"
+    Title="Unidades">
+
+    <ContentPage.Content>
+        <Grid Padding="16" RowDefinitions="Auto,Auto,Auto,Auto,*,Auto" ColumnDefinitions="*,Auto,*">
+            <!-- Categoría -->
+            <Label Text="Categoría" Grid.Row="0" Grid.ColumnSpan="3" />
+            <Picker ItemsSource="{Binding Categories}" SelectedItem="{Binding Category}" Grid.Row="1" Grid.ColumnSpan="3" />
+
+            <!-- Cantidad -->
+            <Label Text="Cantidad" Grid.Row="2" Grid.ColumnSpan="3" />
+            <Entry Text="{Binding AmountText}" Keyboard="Numeric" Grid.Row="3" Grid.ColumnSpan="3" />
+
+            <!-- Unidades + swap -->
+            <Picker Title="De" ItemsSource="{Binding Units}" SelectedItem="{Binding FromUnit}" Grid.Row="4" Grid.Column="0" />
+            <Button Text="⇄" Command="{Binding SwapCommand}" Grid.Row="4" Grid.Column="1" />
+            <Picker Title="A" ItemsSource="{Binding Units}" SelectedItem="{Binding ToUnit}" Grid.Row="4" Grid.Column="2" />
+
+            <!-- Resultado -->
+            <Frame Grid.Row="5" Grid.ColumnSpan="3" Margin="0,16,0,0" Padding="12" HasShadow="True" CornerRadius="12" BorderColor="{DynamicResource Gray200}">
+                <Label Text="{Binding Result}" FontAttributes="Bold" FontSize="18" HorizontalTextAlignment="Center" />
+            </Frame>
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>
